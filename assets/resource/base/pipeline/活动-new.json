@@ -7,30 +7,72 @@
             "子任务_关闭公告",
             "子任务_关闭周年公告",
             "子任务_获得物品",
-            "当期活动_香川大典",
+            "当期活动_三载同途",
+            "当期活动_年终狂想曲",
+            "当期活动_作战简报",
             "子任务_点击首页按钮"
         ],
         "timeout": 15000
     },
-    "当期活动_香川大典": {
-        "recognition": "TemplateMatch",
-        "template": "KagawaFestival/HomeBanner.png",
-        "threshold": 0.82,
-        "roi": [1075, 435, 200, 104],
+    "当期活动_三载同途": {
+        "recognition": "OCR",
+        "expected": "^三载同途$",
+        "roi": [1102, 498, 124, 36],
+        "only_rec": true,
+        "action": "Click",
+        "post_delay": 1450,
+        "next": ["当期活动_年终狂想曲", "当期活动_重试三载同途"],
+        "target": [1164, 501, 20, 12]
+    },
+    "当期活动_重试三载同途": {
+        "recognition": "OCR",
+        "expected": "^三载同途$",
+        "roi": [1102, 498, 124, 36],
+        "only_rec": true,
+        "action": "Click",
+        "post_delay": 1450,
+        "next": ["当期活动_年终狂想曲"],
+        "target": [1164, 501, 20, 12],
+        "pre_delay": 500,
+        "doc": "从待机唤醒后若仍停在首页，只重试一次。点击图标中央，避开文字左下角的非按钮区域。"
+    },
+    "当期活动_年终狂想曲": {
+        "recognition": "OCR",
+        "expected": "^年终狂想曲$",
+        "roi": [262, 427, 235, 68],
+        "next": ["当期活动_前往"]
+    },
+    "当期活动_前往": {
+        "recognition": "OCR",
+        "expected": "^前往$",
+        "roi": [882, 465, 123, 75],
         "action": "Click",
         "post_delay": 1250,
-        "next": ["当期活动_密事录红点", "当期活动_山间供奉"]
+        "next": ["当期活动_作战简报"],
+        "target": [929, 496, 24, 13]
     },
-    "当期活动_密事录红点": {
+    "当期活动_作战简报": {
+        "recognition": "OCR",
+        "expected": "^作战简报$",
+        "roi": [130, 450, 205, 73],
+        "next": ["当期活动_简报红点", "当期活动_立即出击"]
+    },
+    "当期活动_简报红点": {
         "recognition": "ColorMatch",
-        "roi": [371, 416, 20, 20],
         "method": 4,
         "lower": [220, 0, 30],
         "upper": [255, 35, 105],
+        "roi": [385, 520, 22, 26],
         "count": 65,
         "action": "Click",
-        "target": [332, 433, 44, 24],
-        "post_delay": 700,
+        "target": [192, 497, 56, 16],
+        "post_delay": 750,
+        "next": ["当期活动_任务奖励"]
+    },
+    "当期活动_任务奖励": {
+        "recognition": "OCR",
+        "expected": "任务奖励",
+        "roi": [80, 87, 222, 63],
         "next": ["当期活动_一键领取", "当期活动_退出任务奖励"]
     },
     "当期活动_一键领取": {
@@ -42,8 +84,23 @@
         "count": 140,
         "action": "Click",
         "target": [1080, 104, 45, 22],
-        "post_delay": 850,
-        "next": ["子任务_获得物品", "当期活动_退出任务奖励"]
+        "post_delay": 1100,
+        "next": ["当期活动_收到简报奖励", "当期活动_退出任务奖励"]
+    },
+    "当期活动_收到简报奖励": {
+        "recognition": "OCR",
+        "expected": "获得物品",
+        "roi": [447, 117, 405, 117],
+        "action": "Click",
+        "post_delay": 1150,
+        "next": ["当期活动_简报追加奖励", "当期活动_退出任务奖励"]
+    },
+    "当期活动_简报追加奖励": {
+        "recognition": "OCR",
+        "expected": "^领取$",
+        "roi": [1050, 205, 110, 55],
+        "next": ["当期活动_一键领取", "当期活动_退出任务奖励"],
+        "doc": "领取异变齿轮可能解锁新档位。只在已收到奖励且首项仍可领取时继续。"
     },
     "当期活动_退出任务奖励": {
         "recognition": "OCR",
@@ -51,24 +108,128 @@
         "roi": [80, 87, 222, 63],
         "action": "Click",
         "target": [62, 37, 35, 22],
-        "post_delay": 700,
-        "next": ["当期活动_山间供奉"]
+        "post_delay": 850,
+        "next": ["当期活动_立即出击"]
     },
-    "当期活动_山间供奉": {
+    "当期活动_立即出击": {
         "recognition": "OCR",
-        "expected": "山间供奉",
-        "roi": [230, 278, 137, 36],
+        "expected": "^立即出击$",
+        "roi": [900, 554, 148, 61],
         "action": "Click",
-        "post_delay": 700,
-        "next": ["当期活动_入场券售罄", "当期活动_商店首格入场券"]
+        "target": [936, 584, 62, 20],
+        "post_delay": 1200,
+        "next": ["当期活动_复位关卡列表"]
     },
-    "当期活动_商店首格入场券": {
+    "当期活动_复位关卡列表": {
         "recognition": "OCR",
-        "expected": "入场[券卷]",
-        "roi": [87, 322, 102, 32],
+        "expected": "^普通模式$",
+        "roi": [83, 112, 103, 48],
         "action": "Click",
-        "post_delay": 500,
-        "next": ["当期活动_购票数量最大"]
+        "post_delay": 1900,
+        "doc": "同一模式再次点击不会复位。先切普通再选困难，让列表回到第 1 关。",
+        "next": ["当期活动_困难未解锁", "当期活动_困难模式"],
+        "target": [120, 133, 18, 10]
+    },
+    "当期活动_困难未解锁": {
+        "recognition": "ColorMatch",
+        "method": 4,
+        "lower": [245, 245, 245],
+        "upper": [255, 255, 255],
+        "count": 110,
+        "roi": [171, 176, 26, 30],
+        "focus": "困难模式尚未解锁，跳过换券和扫荡",
+        "next": ["当期活动_回首页"]
+    },
+    "当期活动_困难模式": {
+        "recognition": "OCR",
+        "expected": "^困难模式$",
+        "roi": [83, 169, 103, 41],
+        "action": "Click",
+        "post_delay": 1600,
+        "next": ["当期活动_确认困难模式", "当期活动_重选困难模式"],
+        "target": [120, 186, 18, 10]
+    },
+    "当期活动_重选困难模式": {
+        "recognition": "OCR",
+        "expected": "^困难模式$",
+        "roi": [83, 169, 103, 41],
+        "action": "Click",
+        "post_delay": 1750,
+        "next": ["当期活动_确认困难模式"],
+        "target": [120, 186, 18, 10],
+        "pre_delay": 650
+    },
+    "当期活动_确认困难模式": {
+        "recognition": "ColorMatch",
+        "method": 4,
+        "lower": [192, 48, 190],
+        "upper": [255, 155, 255],
+        "count": 950,
+        "roi": [25, 171, 95, 30],
+        "next": ["当期活动_困难首关"],
+        "timeout": 6500
+    },
+    "当期活动_困难首关": {
+        "recognition": "OCR",
+        "expected": "^骚乱$",
+        "roi": [103, 581, 158, 45],
+        "action": "Click",
+        "post_delay": 1200,
+        "next": ["当期活动_换券前核对关卡"],
+        "target": [134, 602, 24, 16]
+    },
+    "当期活动_换券前核对关卡": {
+        "recognition": "OCR",
+        "expected": "^骚乱$",
+        "roi": [784, 82, 200, 59],
+        "next": ["当期活动_核对每次消耗"]
+    },
+    "当期活动_核对每次消耗": {
+        "recognition": "OCR",
+        "expected": "^入场[券卷][-一−]2$",
+        "roi": [955, 589, 76, 24],
+        "only_rec": true,
+        "next": ["当期活动_扫荡已解锁", "当期活动_扫荡未解锁"]
+    },
+    "当期活动_扫荡已解锁": {
+        "recognition": "TemplateMatch",
+        "template": "WinterChaos/SweepUnlocked.png",
+        "threshold": 0.93,
+        "roi": [783, 560, 99, 88],
+        "doc": "同名普通关只消耗 1 张券。仅在困难首关显示白色可用的扫荡按钮时才换券。",
+        "next": ["当期活动_打开兑换站"]
+    },
+    "当期活动_扫荡未解锁": {
+        "recognition": "ColorMatch",
+        "method": 4,
+        "lower": [245, 245, 245],
+        "upper": [255, 255, 255],
+        "count": 65,
+        "roi": [860, 568, 13, 13],
+        "focus": "请先三星通关困难 01「骚乱」，本次未换券",
+        "next": ["当期活动_回首页"]
+    },
+    "当期活动_打开兑换站": {
+        "recognition": "TemplateMatch",
+        "template": "WinterChaos/TicketPlus.png",
+        "threshold": 0.93,
+        "roi": [1107, 15, 64, 53],
+        "action": "Click",
+        "target": [1147, 28, 6, 7],
+        "post_delay": 850,
+        "next": ["当期活动_兑换站点"]
+    },
+    "当期活动_兑换站点": {
+        "recognition": "OCR",
+        "expected": "^兑换站点$",
+        "roi": [76, 114, 119, 44],
+        "next": ["当期活动_燃料不足一张", "当期活动_入场券售罄", "当期活动_商店首格入场券"]
+    },
+    "当期活动_燃料不足一张": {
+        "recognition": "OCR",
+        "expected": "^(?:[0-9]|1[0-4])[/／][0-9]+$",
+        "roi": [999, 20, 117, 46],
+        "next": ["当期活动_退出商店"]
     },
     "当期活动_入场券售罄": {
         "recognition": "OCR",
@@ -76,13 +237,44 @@
         "roi": [45, 196, 180, 202],
         "next": ["当期活动_退出商店"]
     },
+    "当期活动_商店首格入场券": {
+        "recognition": "OCR",
+        "expected": "^入场[券卷]$",
+        "roi": [87, 322, 102, 32],
+        "action": "Click",
+        "post_delay": 650,
+        "next": ["当期活动_核对活动入场券"]
+    },
+    "当期活动_核对活动入场券": {
+        "recognition": "OCR",
+        "expected": "年终狂想曲.*入场[券卷]",
+        "roi": [218, 467, 469, 47],
+        "next": ["当期活动_购票数量最大"]
+    },
     "当期活动_购票数量最大": {
         "recognition": "OCR",
         "expected": "^最大$",
         "roi": [961, 407, 81, 42],
         "action": "Click",
-        "post_delay": 500,
+        "post_delay": 650,
+        "next": ["当期活动_核对燃料单价"]
+    },
+    "当期活动_核对燃料单价": {
+        "recognition": "TemplateMatch",
+        "template": "WinterChaos/Fuel15.png",
+        "threshold": 0.96,
+        "roi": [709, 210, 95, 55],
+        "doc": "同时匹配燃料图标和 15 的单价。其他货币或不同价格均不购买。",
         "next": ["当期活动_购买入场券"]
+    },
+    "当期活动_购买入场券": {
+        "recognition": "OCR",
+        "expected": "^购买$",
+        "roi": [831, 516, 102, 42],
+        "action": "Click",
+        "post_delay": 1100,
+        "next": ["当期活动_燃料不足", "子任务_获得物品", "当期活动_兑换完成"],
+        "timeout": 15000
     },
     "当期活动_燃料不足": {
         "recognition": "OCR",
@@ -93,22 +285,23 @@
         "post_delay": 450,
         "next": ["当期活动_关闭购票弹窗"]
     },
-    "当期活动_购买入场券": {
-        "recognition": "OCR",
-        "expected": "^购买$",
-        "roi": [831, 516, 102, 42],
-        "action": "Click",
-        "post_delay": 850,
-        "next": ["当期活动_燃料不足", "子任务_获得物品", "当期活动_退出商店"],
-        "timeout": 15000
-    },
     "当期活动_关闭购票弹窗": {
         "recognition": "TemplateMatch",
-        "template": "KagawaFestival/ShopClose.png",
-        "threshold": 0.9,
+        "template": "WinterChaos/ShopClose.png",
+        "threshold": 0.93,
         "roi": [997, 122, 56, 46],
         "action": "Click",
         "post_delay": 500,
+        "next": ["当期活动_兑换完成"]
+    },
+    "当期活动_兑换完成": {
+        "recognition": "ColorMatch",
+        "roi": [90, 120, 95, 35],
+        "method": 4,
+        "lower": [110, 110, 110],
+        "upper": [255, 255, 255],
+        "count": 360,
+        "doc": "弹窗后方也能识别站点名称，等遮罩消失再返回。",
         "next": ["当期活动_退出商店"]
     },
     "当期活动_退出商店": {
@@ -117,78 +310,57 @@
         "roi": [76, 114, 119, 44],
         "action": "Click",
         "target": [62, 37, 35, 22],
-        "post_delay": 700,
-        "next": ["当期活动_前往祭典"]
-    },
-    "当期活动_前往祭典": {
-        "recognition": "OCR",
-        "expected": "前往祭典",
-        "roi": [945, 582, 165, 44],
-        "action": "Click",
-        "post_delay": 1000,
-        "next": ["当期活动_困难模式"]
-    },
-    "当期活动_困难模式": {
-        "recognition": "OCR",
-        "expected": "困难模式",
-        "roi": [83, 169, 103, 41],
-        "action": "Click",
-        "post_delay": 650,
-        "next": ["当期活动_确认困难模式"]
-    },
-    "当期活动_确认困难模式": {
-        "recognition": "TemplateMatch",
-        "template": "KagawaFestival/HardSelected.png",
-        "threshold": 0.89,
-        "roi": [22, 170, 79, 44],
-        "next": ["当期活动_困难首关"]
-    },
-    "当期活动_困难首关": {
-        "recognition": "OCR",
-        "expected": "^(初遇.*)?香川庄[园圆]$",
-        "roi": [111, 591, 171, 44],
-        "action": "Click",
-        "post_delay": 650,
+        "post_delay": 950,
         "next": ["当期活动_首关详情"]
     },
     "当期活动_首关详情": {
         "recognition": "OCR",
-        "expected": "初遇.*香川庄[园圆]",
-        "roi": [785, 72, 286, 59],
+        "expected": "^骚乱$",
+        "roi": [784, 82, 200, 59],
+        "next": ["当期活动_扫荡前核对消耗"]
+    },
+    "当期活动_扫荡前核对消耗": {
+        "recognition": "OCR",
+        "expected": "^入场[券卷][-一−]2$",
+        "roi": [955, 589, 76, 24],
+        "only_rec": true,
         "next": ["当期活动_扫荡可用"]
     },
     "当期活动_扫荡可用": {
         "recognition": "OCR",
         "expected": "^扫荡$",
         "roi": [804, 565, 70, 49],
-        "next": ["当期活动_双倍耗尽", "当期活动_双倍已开", "当期活动_开启双倍"]
+        "next": ["当期活动_有剩余加成", "当期活动_打开扫荡"],
+        "doc": "加成开关可能在两种位置，也可能不可见。不可见时直接进扫荡，按游戏的加成提示处理。"
+    },
+    "当期活动_有剩余加成": {
+        "recognition": "OCR",
+        "expected": "类型掉落加成.*[1-6][/／]6",
+        "roi": [861, 623, 258, 80],
+        "next": ["当期活动_开启双倍", "当期活动_开启下方双倍", "当期活动_打开扫荡"]
     },
     "当期活动_开启双倍": {
         "recognition": "ColorMatch",
-        "roi": [1077, 632, 26, 27],
+        "roi": [1074, 633, 22, 21],
         "method": 4,
-        "lower": [245, 245, 245],
+        "lower": [242, 242, 242],
         "upper": [255, 255, 255],
-        "count": 80,
+        "count": 120,
         "action": "Click",
-        "target": [1091, 637, 40, 17],
+        "target": [1093, 638, 27, 13],
         "post_delay": 450,
-        "next": ["当期活动_双倍耗尽", "当期活动_双倍已开"]
-    },
-    "当期活动_双倍已开": {
-        "recognition": "ColorMatch",
-        "roi": [1097, 638, 20, 15],
-        "method": 4,
-        "lower": [225, 155, 40],
-        "upper": [255, 220, 115],
-        "count": 180,
         "next": ["当期活动_打开扫荡"]
     },
-    "当期活动_双倍耗尽": {
-        "recognition": "OCR",
-        "expected": "^0[/／]6$",
-        "roi": [1027, 632, 47, 27],
-        "only_rec": true,
+    "当期活动_开启下方双倍": {
+        "recognition": "ColorMatch",
+        "method": 4,
+        "roi": [1106, 664, 22, 20],
+        "lower": [242, 242, 242],
+        "upper": [255, 255, 255],
+        "count": 120,
+        "action": "Click",
+        "target": [1125, 669, 27, 13],
+        "post_delay": 450,
         "next": ["当期活动_打开扫荡"]
     },
     "当期活动_打开扫荡": {
@@ -196,24 +368,21 @@
         "expected": "^扫荡$",
         "roi": [804, 565, 70, 49],
         "action": "Click",
-        "post_delay": 550,
-        "next": ["当期活动_扫荡面板"]
+        "post_delay": 750,
+        "next": ["当期活动_扫荡面板"],
+        "target": [826, 592, 17, 15]
     },
     "当期活动_扫荡面板": {
         "recognition": "OCR",
         "expected": "^扫荡$",
         "roi": [201, 114, 70, 44],
-        "next": ["当期活动_扫荡次数过多", "当期活动_确认扫荡"]
+        "next": ["当期活动_核对扫荡入场券"]
     },
-    "当期活动_入场券不足": {
-        "recognition": "TemplateMatch",
-        "template": "KagawaFestival/SweepOne.png",
-        "threshold": 0.94,
-        "roi": [281, 499, 112, 39],
-        "action": "Click",
-        "target": [624, 70, 30, 20],
-        "post_delay": 400,
-        "next": ["当期活动_回首页"]
+    "当期活动_核对扫荡入场券": {
+        "recognition": "OCR",
+        "roi": [861, 542, 111, 38],
+        "expected": "入场[券卷][-一−][0-9]+",
+        "next": ["当期活动_扫荡次数过多", "当期活动_确认扫荡"]
     },
     "当期活动_扫荡次数过多": {
         "recognition": "ColorMatch",
@@ -223,6 +392,16 @@
         "upper": [255, 115, 115],
         "count": 13,
         "next": ["当期活动_入场券不足", "当期活动_减少扫荡次数"]
+    },
+    "当期活动_入场券不足": {
+        "recognition": "TemplateMatch",
+        "template": "WinterChaos/SweepOne.png",
+        "threshold": 0.95,
+        "roi": [281, 499, 112, 39],
+        "action": "Click",
+        "target": [624, 70, 30, 20],
+        "post_delay": 650,
+        "next": ["当期活动_回首页"]
     },
     "当期活动_减少扫荡次数": {
         "recognition": "OCR",
@@ -243,9 +422,15 @@
         "count": 13,
         "action": "Click",
         "target": [968, 544, 97, 35],
-        "post_delay": 800,
-        "next": ["当期活动_使用双倍", "当期活动_扫荡结算"],
+        "post_delay": 1100,
+        "next": ["当期活动_加成提示", "当期活动_扫荡结算"],
         "timeout": 20000
+    },
+    "当期活动_加成提示": {
+        "recognition": "OCR",
+        "expected": "类型掉落加成.*开启",
+        "roi": [303, 273, 663, 91],
+        "next": ["当期活动_使用双倍"]
     },
     "当期活动_使用双倍": {
         "recognition": "OCR",
@@ -262,22 +447,23 @@
         "roi": [580, 13, 182, 47],
         "action": "Click",
         "target": [180, 75, 85, 32],
-        "post_delay": 950,
-        "next": ["扫荡升级", "当期活动_首关详情", "当期活动_扫荡结算"]
+        "post_delay": 1250,
+        "next": ["扫荡升级", "当期活动_首关详情", "当期活动_扫荡结算"],
+        "timeout": 20000
     },
     "当期活动_回首页": {
         "recognition": "TemplateMatch",
-        "template": "KagawaFestival/HomeButton.png",
+        "template": "返回主页.png",
         "threshold": 0.92,
-        "roi": [194, 25, 52, 47],
+        "roi": [164, 21, 112, 51],
         "action": "Click",
-        "post_delay": 850,
+        "post_delay": 1350,
         "next": ["当期活动_首页已返回"]
     },
     "当期活动_首页已返回": {
-        "recognition": "TemplateMatch",
-        "template": "KagawaFestival/HomeBanner.png",
-        "threshold": 0.82,
-        "roi": [1075, 435, 200, 104]
+        "recognition": "OCR",
+        "expected": "^三载同途$",
+        "roi": [1102, 498, 124, 36],
+        "only_rec": true
     }
 }

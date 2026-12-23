@@ -77,8 +77,10 @@
         ],
         "post_delay": 1500,
         "next": [
-            "DailyTask",
-            "NoDailyTask"
+            "Awards_OpenTasks",
+            "BattlePass",
+            "Awards_DoneOnHome",
+            "子任务_进入首页"
         ]
     },
     "NoMail": {
@@ -91,383 +93,218 @@
             50
         ],
         "next": [
-            "DailyTask",
-            "NoDailyTask"
+            "Awards_OpenTasks",
+            "BattlePass",
+            "Awards_DoneOnHome",
+            "子任务_进入首页"
         ]
     },
-    "DailyTask": {
+    "Awards_OpenTasks": {
         "recognition": "TemplateMatch",
         "template": "StartUp/DailyTask.png",
-        "roi": [
-            684,
-            606,
-            80,
-            80
-        ],
+        "roi": [722, 607, 31, 31],
         "action": "Click",
-        "next": [
-            "DailyTask_Receive0",
-            "DailyTask_Receive1",
-            "DailyTask_Receive2",
-            "DailyTask"
-        ]
+        "target": [690, 626, 48, 48],
+        "post_delay": 800,
+        "next": ["Awards_TaskPage"]
     },
-    "DailyTask_Receive0": {
-        "recognition": "ColorMatch",
-        "roi": [
-            23,
-            233,
-            36,
-            43
-        ],
-        "method": 4,
-        "lower": [
-            120,
-            120,
-            120
-        ],
-        "upper": [
-            160,
-            160,
-            160
-        ],
-        "count": 7,
-        "action": "Click",
-        "next": [
-            "DailyTask_Receive1",
-            "DailyTask_Receive2"
-        ]
-    },
-    "DailyTask_Receive1": {
-        "recognition": "ColorMatch",
-        "roi": [
-            1083,
-            102,
-            44,
-            30
-        ],
-        "method": 4,
-        "lower": [
-            230,
-            190,
-            76
-        ],
-        "upper": [
-            255,
-            210,
-            90
-        ],
-        "count": 7,
-        "action": "Click",
+    "Awards_TaskPage": {
+        "recognition": "OCR",
+        "expected": "常规任务",
+        "roi": [22, 150, 147, 45],
         "next": [
             "子任务_获得物品",
-            "DailyTask_Receive1",
-            "DailyTask_Receive2"
+            "Awards_ClaimTasks",
+            "Awards_TaskDaily",
+            "Awards_TaskWeekly",
+            "Awards_TaskStoryMain",
+            "Awards_TaskStorySide",
+            "Awards_TaskRegularGroup",
+            "Awards_TaskStoryGroup",
+            "Awards_LeaveTasks"
         ]
     },
-    "DailyTask_Receive2": {
+    "Awards_ClaimTasks": {
+        "is_sub": true,
         "recognition": "ColorMatch",
-        "roi": [
-            23,
-            303,
-            36,
-            43
-        ],
+        "roi": [1078, 93, 17, 26],
         "method": 4,
-        "lower": [
-            120,
-            120,
-            120
-        ],
-        "upper": [
-            160,
-            160,
-            160
-        ],
-        "count": 7,
+        "lower": [245, 180, 45],
+        "upper": [255, 215, 95],
+        "count": 100,
         "action": "Click",
-        "next": [
-            "DailyTask_Receive3",
-            "BattlePass",
-            "NoBattlePass",
-            "子任务_进入首页"
-        ]
+        "target": [1112, 92, 73, 28],
+        "post_delay": 1100
     },
-    "DailyTask_Receive3": {
-        "recognition": "ColorMatch",
-        "roi": [
-            1083,
-            102,
-            44,
-            30
-        ],
-        "method": 4,
-        "lower": [
-            230,
-            190,
-            76
-        ],
-        "upper": [
-            255,
-            210,
-            90
-        ],
-        "count": 7,
-        "action": "Click",
-        "next": [
-            "子任务_获得物品",
-            "BattlePass",
-            "NoBattlePass",
-            "DailyTask_Receive3",
-            "子任务_进入首页"
-        ]
-    },
-    "NoDailyTask": {
+    "Awards_TaskDaily": {
+        "is_sub": true,
         "recognition": "TemplateMatch",
-        "template": "StartUp/NoDailyTask.png",
-        "roi": [
-            684,
-            606,
-            80,
-            80
-        ],
-        "next": [
-            "BattlePass",
-            "NoBattlePass",
-            "子任务_进入首页"
-        ]
+        "template": "StartUp/DailyTask.png",
+        "roi": [128, 236, 32, 33],
+        "action": "Click",
+        "target": [60, 240, 34, 24],
+        "post_delay": 600
+    },
+    "Awards_TaskWeekly": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [128, 308, 32, 33],
+        "action": "Click",
+        "target": [60, 313, 34, 24],
+        "post_delay": 600
+    },
+    "Awards_TaskStoryMain": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [128, 346, 32, 33],
+        "action": "Click",
+        "target": [60, 351, 34, 24],
+        "post_delay": 600
+    },
+    "Awards_TaskStorySide": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [128, 419, 32, 33],
+        "action": "Click",
+        "target": [60, 424, 34, 24],
+        "post_delay": 600
+    },
+    "Awards_TaskRegularGroup": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [166, 152, 33, 33],
+        "action": "Click",
+        "target": [56, 162, 84, 25],
+        "post_delay": 600
+    },
+    "Awards_TaskStoryGroup": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [166, 380, 34, 42],
+        "action": "Click",
+        "target": [56, 389, 84, 25],
+        "post_delay": 600
+    },
+    "Awards_LeaveTasks": {
+        "recognition": "OCR",
+        "expected": "常规任务",
+        "roi": [22, 150, 147, 45],
+        "action": "Click",
+        "target": [205, 35, 26, 26],
+        "post_delay": 1000,
+        "next": ["BattlePass", "Awards_DoneOnHome", "子任务_进入首页"]
     },
     "BattlePass": {
         "recognition": "TemplateMatch",
         "template": "StartUp/DailyTask.png",
-        "roi": [
-            44,
-            97,
-            36,
-            36
-        ],
+        "roi": [44, 108, 34, 34],
         "action": "Click",
-        "next": [
-            "BattlePass_ReceiveMission",
-            "BattlePass"
-        ]
+        "target": [50, 124, 16, 20],
+        "post_delay": 900,
+        "next": ["BattlePass_Main"]
+    },
+    "Awards_DoneOnHome": {
+        "recognition": "OCR",
+        "expected": "^任务$",
+        "roi": [682, 660, 64, 35]
+    },
+    "BattlePass_Main": {
+        "recognition": "OCR",
+        "expected": "基础勘探",
+        "roi": [35, 437, 118, 44],
+        "next": ["子任务_获得物品", "BattlePass_ReceiveMission", "BattlePass_ReceiveAll", "进入首页"]
     },
     "BattlePass_ReceiveMission": {
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [1066, 283, 32, 32],
+        "action": "Click",
+        "target": [989, 303, 53, 27],
+        "post_delay": 650,
+        "next": ["BattlePass_MissionPage"]
+    },
+    "BattlePass_MissionPage": {
         "recognition": "OCR",
-        "expected": [
-            "任务"
-        ],
-        "roi": [
-            948,
-            274,
-            159,
-            76
-        ],
-        "action": "Click",
-        "next": [
-            "BattlePass_ReceiveDailyMissionGet",
-            "BattlePass_ReceiveWeeklyMission",
-            "BattlePass_ReceiveMission"
-        ]
-    },
-    "BattlePass_ReceiveDailyMissionGet": {
-        "recognition": "ColorMatch",
-        "roi": [
-            922,
-            211,
-            36,
-            26
-        ],
-        "method": 4,
-        "lower": [
-            220,
-            180,
-            70
-        ],
-        "upper": [
-            255,
-            220,
-            100
-        ],
-        "count": 7,
-        "action": "Click",
-        "post_delay": 1000,
+        "expected": "勘探任务",
+        "roi": [192, 79, 114, 42],
         "next": [
             "子任务_获得物品",
-            "BattlePass_ReceiveWeeklyMission",
-            "BattlePass_ReceiveDailyMissionGet"
+            "BattlePass_ClaimMission",
+            "BattlePass_DailyMission",
+            "BattlePass_WeeklyMission",
+            "BattlePass_SeasonMission",
+            "BattlePass_CloseMission"
         ]
     },
-    "BattlePass_ReceiveWeeklyMission": {
+    "BattlePass_ClaimMission": {
+        "is_sub": true,
         "recognition": "ColorMatch",
-        "roi": [
-            197,
-            218,
-            40,
-            37
-        ],
+        "roi": [918, 164, 17, 452],
         "method": 4,
-        "lower": [
-            110,
-            110,
-            110
-        ],
-        "upper": [
-            160,
-            160,
-            160
-        ],
-        "count": 2,
+        "lower": [245, 180, 45],
+        "upper": [255, 215, 95],
+        "count": 90,
+        "connected": true,
+        "order_by": "Vertical",
         "action": "Click",
-        "post_delay": 2000,
-        "next": [
-            "子任务_获得物品",
-            "BattlePass_ReceiveWeeklyMissionGet",
-            "BattlePass_ReceiveMonthlyMission",
-            "BattlePass_ReceiveWeeklyMission"
-        ]
+        "post_delay": 1050
     },
-    "BattlePass_ReceiveWeeklyMissionGet": {
-        "recognition": "ColorMatch",
-        "roi": [
-            922,
-            211,
-            36,
-            26
-        ],
-        "method": 4,
-        "lower": [
-            220,
-            180,
-            70
-        ],
-        "upper": [
-            255,
-            220,
-            100
-        ],
-        "count": 7,
+    "BattlePass_DailyMission": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [341, 135, 31, 32],
         "action": "Click",
-        "next": [
-            "子任务_获得物品",
-            "BattlePass_ReceiveMonthlyMission",
-            "BattlePass_ReceiveWeeklyMissionGet"
-        ]
+        "target": [237, 154, 97, 23],
+        "post_delay": 550
     },
-    "BattlePass_ReceiveMonthlyMission": {
-        "recognition": "ColorMatch",
-        "roi": [
-            195,
-            291,
-            40,
-            37
-        ],
-        "method": 4,
-        "lower": [
-            110,
-            110,
-            110
-        ],
-        "upper": [
-            160,
-            160,
-            160
-        ],
-        "count": 2,
+    "BattlePass_WeeklyMission": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [341, 206, 31, 32],
         "action": "Click",
-        "post_delay": 2000,
-        "next": [
-            "子任务_获得物品",
-            "BattlePass_ReceiveMonthlyMissionGet",
-            "BattlePass_MissionExist",
-            "BattlePass_ReceiveMonthlyMission"
-        ]
+        "target": [237, 225, 97, 23],
+        "post_delay": 550
     },
-    "BattlePass_ReceiveMonthlyMissionGet": {
-        "recognition": "ColorMatch",
-        "roi": [
-            922,
-            211,
-            36,
-            26
-        ],
-        "method": 4,
-        "lower": [
-            220,
-            180,
-            70
-        ],
-        "upper": [
-            255,
-            220,
-            100
-        ],
-        "count": 7,
+    "BattlePass_SeasonMission": {
+        "is_sub": true,
+        "recognition": "TemplateMatch",
+        "template": "StartUp/DailyTask.png",
+        "roi": [341, 277, 31, 32],
         "action": "Click",
-        "next": [
-            "子任务_获得物品",
-            "BattlePass_MissionExist",
-            "BattlePass_ReceiveMonthlyMissionGet"
-        ]
+        "target": [237, 296, 97, 23],
+        "post_delay": 550
     },
-    "BattlePass_MissionExist": {
+    "BattlePass_CloseMission": {
         "recognition": "OCR",
-        "expected": [
-            "本期任务"
-        ],
-        "roi": [
-            182,
-            260,
-            195,
-            85
-        ],
+        "expected": "勘探任务",
+        "roi": [192, 79, 114, 42],
         "action": "Click",
-        "target": [
-            1170,
-            328,
-            10,
-            10
-        ],
-        "next": [
-            "BattlePass_ReceiveAll",
-            "进入首页"
-        ]
+        "target": [1157, 316, 25, 24],
+        "post_delay": 650,
+        "next": ["BattlePass_Main"]
     },
     "BattlePass_ReceiveAll": {
         "recognition": "ColorMatch",
-        "roi": [
-            1218,
-            319,
-            36,
-            26
-        ],
+        "roi": [1108, 302, 16, 31],
         "method": 4,
-        "lower": [
-            220,
-            180,
-            70
-        ],
-        "upper": [
-            255,
-            220,
-            100
-        ],
-        "count": 7,
-        "action": "Click",
-        "next": [
-            "进入首页"
-        ]
+        "lower": [245, 180, 45],
+        "upper": [255, 215, 95],
+        "count": 120,
+        "next": ["BattlePass_ClaimLevels", "进入首页"]
     },
-    "NoBattlePass": {
+    "BattlePass_ClaimLevels": {
         "recognition": "OCR",
-        "expected": [
-            "指南"
-        ],
-        "roi": [
-            44,
-            97,
-            160,
-            70
-        ]
+        "expected": "^全部领取$",
+        "roi": [1118, 299, 119, 39],
+        "action": "Click",
+        "post_delay": 1100,
+        "next": ["子任务_获得物品", "BattlePass_Main"]
     }
 }

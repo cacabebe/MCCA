@@ -1,6 +1,6 @@
 # 离线回归
 
-在 Windows 发布包目录下执行。使用源码仓库时，先将 `assets/` 下的 `interface.json` 和 `resource/`，以及仓库根目录的 `tests/` 和 `scripts/`，复制或合并到同一份 v1.7.5 Windows 发布包。
+在项目根目录执行：
 
 ```powershell
 .\python\python.exe tests\verify_pipeline.py
@@ -8,11 +8,27 @@
 .\python\python.exe tests\verify_main_farm.py
 # 推主线：剧情完成后选下一关、无新关卡/确认无响应时停止
 .\python\python.exe tests\verify_main_story.py
+# 年终狂想曲，使用断开设备的控制器回放实机截图
+.\python\python.exe tests\verify_current_event.py
 ```
 
-依赖为 `maafw==5.0.5`、NumPy、Pillow，放在发布包目录的 `debug/tools/` 下。可通过带有 pip 的 Python 3.12 运行 `python -m pip install --target debug/tools maafw==5.0.5 numpy pillow` 安装。测试加载发布包实际 DLL 和 pipeline，通过离线控制器执行，不连接模拟器。
+依赖为 `maafw==5.0.5`、NumPy、Pillow，已安装在 `debug/tools/`。测试加载项目实际 DLL 和 pipeline，通过离线控制器执行，不连接模拟器。
 
-每周商店回归覆盖多件和单件购买、购买结果、售罄跳过，以及同名微晶的限量判断。`shop-micro-limited.png` 由实机微晶弹窗叠加同版商店的限量标记生成，用于模拟限量档补货。
+## 刷当期活动 · 年终狂想曲
+
+`verify_current_event.py` 先执行通用回归，再用真实识别器和模拟控制器核对点击区域。覆盖待机唤醒、三载同途入口、作战简报连领奖励、困难列表复位、困难 01「骚乱」和每次 2 张券的校验、15 燃料换券、两种加成开关位置、减次数、连续结算和余票不足回首页。困难或扫荡未解锁时不换券。活动名、燃料图标、单价、扫荡余额或加成提示缺失时，不执行对应的确认操作。
+
+`fixtures/winter-chaos/` 只保留识别所需区域。除 `insufficient.png` 取自 2026-11-24 同版通用货币不足弹窗外，均来自 2026-12-16 的实机截图。测试通过遮盖局部内容构造识别失败场景。
+
+实机验证使用了 240 燃料兑换 16 张券，加上初始 2 张和简报奖励 10 张，共扫荡 14 次，其中 6 次双倍。诊断工具在第 11 次后到时停止，随后从关卡详情接续 3 次，余票为 0 时返回首页。另用低燃料、零余票实测了从首页到首页的完整流程。记录见 `debug/event-20261216/验证记录.md`。
+
+## 每周商店购买
+
+`verify_pipeline.py` 使用实机截图回放切页连续失效、重试耗尽、滑动不到位、军演滚动条被装饰遮挡、售罄跳过和军演传说星尘券识别。通过移动商品名称与价格区域模拟列表重排和罕见区补货，遮盖价格、剩余标记或最大按钮验证不会误购。另覆盖商品名不符时关闭弹窗、单件与多件购买、领取结果、余额不足取消和提交超时不重复购买。`shop-micro-limited.png` 由实机微晶弹窗叠加同版商店的限量标记生成。
+
+2026-12-23 用配置的 ADB 设备从首页跑完三个商店并返回首页。异星灰域 5 件和军演 4 件均进入确认步骤，罕见区两档蓝图和限量微晶均已售罄。实机验证用 `debug/weekly-shop-dev/dry-run.json` 将购买动作替换为不操作，未消耗兑换币。记录见 `debug/repair-runs/20261223-212827/result.json` 和同目录的 `nodes.json`。
+
+## 其他任务
 
 `fixtures/` 来自本次实机截图；大部分只保留相关 UI 区域。测试覆盖图像正反例、所有手动次数的真实 pipeline 执行、自然燃料减次数、燃料不足退出及促销关闭优先级。
 
