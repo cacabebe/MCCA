@@ -1,6 +1,8 @@
 {
     "WeekInstance": {
         "next": [
+            "周本_取消撤退",
+            "周本_接续虚影宙斯",
             "子任务_退出待机",
             "子任务_关闭物品详情",
             "子任务_关闭星贸凭证",
@@ -10,6 +12,16 @@
             "首页_出击",
             "子任务_进入首页"
         ]
+    },
+    "周本_取消撤退": {
+        "recognition": "OCR", "roi": [440, 280, 400, 75], "expected": "撤退将丢失当前进度",
+        "action": "Click", "target": [476, 450], "post_delay": 1200,
+        "next": ["周本_接续虚影宙斯"], "timeout": 8000
+    },
+    "周本_接续虚影宙斯": {
+        "recognition": "OCR", "roi": [875, 660, 120, 38], "expected": "^虚影宙斯$",
+        "next": ["ActivityExploration_第五关Step_5", "ActivityExploration_第五关Step_4", "ActivityExploration_第五关Step_3"],
+        "timeout": 15000
     },
     "ActivityExploration": {
         "recognition": "OCR",
@@ -384,70 +396,31 @@
         ]
     },
     "ActivityExploration_第五关Step_3": {
-        "recognition": "ColorMatch",
-        "roi": [
-            375,
-            415,
-            40,
-            40
-        ],
-        "method": 4,
-        "lower": [
-            80,
-            135,
-            55
-        ],
-        "upper": [
-            120,
-            180,
-            120
-        ],
-        "count": 1,
+        "doc": "识别行动 2/99 时的左上角地砖边缘，避开会被敌人遮住的石堆。",
         "pre_delay": 2000,
-        "action": "Click",
-        "target": [
-            332,
-            260,
-            20,
-            20
-        ],
-        "post_delay": 3000,
-        "next": [
-            "ActivityExploration_第五关Step_4"
-        ]
+        "recognition": "TemplateMatch", "template": "Combat/ZeusTurn2.png",
+        "roi": [184, 123, 161, 134], "threshold": 0.93,
+        "action": "Click", "target": [342, 270], "post_delay": 5000,
+        "next": ["ActivityExploration_第五关Step_4", "ActivityExploration_第五关Step_3_重试"], "timeout": 20000
+    },
+    "ActivityExploration_第五关Step_3_重试": {
+        "recognition": "TemplateMatch", "template": "Combat/ZeusTurn2.png",
+        "roi": [184, 123, 161, 134], "threshold": 0.93,
+        "action": "Click", "target": [342, 270], "post_delay": 5000,
+        "next": ["ActivityExploration_第五关Step_4"], "timeout": 20000
     },
     "ActivityExploration_第五关Step_4": {
-        "recognition": "ColorMatch",
-        "roi": [
-            377,
-            419,
-            40,
-            40
-        ],
-        "method": 4,
-        "lower": [
-            80,
-            135,
-            55
-        ],
-        "upper": [
-            120,
-            180,
-            120
-        ],
-        "count": 1,
-        "pre_delay": 2000,
-        "action": "Click",
-        "target": [
-            503,
-            295,
-            20,
-            20
-        ],
-        "post_delay": 3000,
-        "next": [
-            "ActivityExploration_第五关Step_5"
-        ]
+        "doc": "识别行动 3/99 时的地图转角。等待滑行和镜头移动结束，原位置未变才重试。",
+        "recognition": "TemplateMatch", "template": "Combat/ZeusTurn3.png",
+        "roi": [279, 161, 164, 167], "threshold": 0.85,
+        "action": "Click", "target": [514, 301], "post_delay": 7500,
+        "next": ["ActivityExploration_第五关Step_5", "ActivityExploration_第五关Step_4_重试"], "timeout": 20000
+    },
+    "ActivityExploration_第五关Step_4_重试": {
+        "recognition": "TemplateMatch", "template": "Combat/ZeusTurn3.png",
+        "roi": [279, 161, 164, 167], "threshold": 0.85,
+        "action": "Click", "target": [514, 301], "post_delay": 7500,
+        "next": ["ActivityExploration_第五关Step_5"], "timeout": 20000
     },
     "ActivityExploration_Step_4": {
         "recognition": "OCR",
@@ -474,38 +447,17 @@
         ]
     },
     "ActivityExploration_第五关Step_5": {
-        "recognition": "ColorMatch",
-        "roi": [
-            808,
-            291,
-            40,
-            40
-        ],
-        "method": 4,
-        "lower": [
-            80,
-            135,
-            55
-        ],
-        "upper": [
-            120,
-            180,
-            120
-        ],
-        "count": 1,
-        "pre_delay": 2000,
-        "action": "Click",
-        "target": [
-            680,
-            224,
-            20,
-            20
-        ],
-        "timeout": 40000,
-        "next": [
-            "ActivityExploration_Combating3",
-            "ActivityExploration_第五关Step_5"
-        ]
+        "doc": "只点击指定位置出现的 BOSS 标记下方的格子。",
+        "recognition": "TemplateMatch", "template": "Combat/ZeusBoss.png",
+        "roi": [630, 18, 90, 75], "threshold": 0.85,
+        "action": "Click", "target": [690, 231], "post_delay": 4500,
+        "next": ["ActivityExploration_Combating3", "ActivityExploration_第五关Step_5_重试"], "timeout": 40000
+    },
+    "ActivityExploration_第五关Step_5_重试": {
+        "recognition": "TemplateMatch", "template": "Combat/ZeusBoss.png",
+        "roi": [630, 18, 90, 75], "threshold": 0.85,
+        "action": "Click", "target": [690, 231], "post_delay": 4500,
+        "next": ["ActivityExploration_Combating3"], "timeout": 40000
     },
     "ActivityExploration_Step_5": {
         "recognition": "OCR",

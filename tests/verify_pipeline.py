@@ -70,6 +70,43 @@ class Screen(CustomController):
         return False
 
 
+def verify_weekly_map(ctx, fast):
+    steps = [('weekly/turn2', (342, 270)), ('weekly/turn3', (514, 301)),
+             ('weekly/turn4', (690, 231))]
+    retreat = ('weekly/retreat', (476, 450))
+    finish = ('combat', None)
+    def replay(entry, frames, success=True):
+        ctrl.reset()
+        ctrl.frames = frames
+        override = dict(fast)
+        for name in ('ActivityExploration_第五关Step_4_重试', '周购_入口返回一次'):
+            override[name] = {**fast[name], 'timeout': 350}
+        end = 'ActivityExploration_Combating3'
+        override[end] = {**fast[end], 'next': []}
+        result = ctx.run_task(entry, override)
+        assert not ctrl.unexpected, (entry, ctrl.unexpected)
+        assert bool(result and result.status.succeeded) == success, (entry, ctrl.frame_index)
+        assert ctrl.frame_index == len(frames)-1, (entry, ctrl.frame_index)
+
+    for i, (sample, _) in enumerate(steps):
+        for j in range(3):
+            hit = ctx.run_recognition(f'ActivityExploration_第五关Step_{3+j}', fixture(sample))
+            assert hit and hit.hit == (i == j), (sample, j)
+    assert not ctx.run_recognition('ActivityExploration_第五关Step_3', fixture('weekly/turn1')).hit
+    replay('WeekInstance', steps + [finish])
+    replay('WeekInstance', [('weekly/turn3-alt', (514, 301)), steps[2], finish])
+    replay('WeekInstance', [steps[0], steps[0], steps[1], steps[2], steps[2], finish])
+    replay('WeekInstance', [retreat, steps[1], steps[1], steps[2], finish])
+    replay('WeekInstance', [steps[1], steps[1], (steps[1][0], None)], False)
+    for sample in ('weekly/retreat', 'weekly/turn3'):
+        replay('周购_入口', [(sample, None)])
+    # Even with the map label obscured, the back arrow can be clicked only once.
+    unknown = fixture('weekly/turn3')
+    unknown[650:696, 92:204] = 0
+    replay('周购_入口', [(unknown, (14, 10, 140, 82)), (unknown, None)], False)
+    print('PASS: Zeus map positions, missed move, bounded retries and shop battle guards', flush=True)
+
+
 def verify_weekly_shop(ctx, fast):
     # Simulate reordering after stock runs out. Move the name and price together.
     gray = fixture('shop-gray-start')
@@ -298,6 +335,7 @@ class Verify(CustomAction):
             result=ctx.run_task('进入首页',navigation)
             assert result and result.status.succeeded and ctrl.closed
             print('PASS: promo closes before home is accepted; no extra home click',flush=True)
+            verify_weekly_map(ctx, fast)
             verify_weekly_shop(ctx, fast)
             verify_event_without_bonus_switch(ctx, fast)
             return True
